@@ -5,6 +5,8 @@ import pandas as pd
 import plotly.express as px
 import streamlit as st
 
+from app.storage.blob_storage import upload_file
+
 from app.analytics.cleaning import (
     clean_dataset,
     get_data_quality_summary,
@@ -82,6 +84,11 @@ if uploaded_file is not None:
             st.session_state["filename"] = uploaded_file.name
             new_df.to_pickle(DATA_FILE)
             NAME_FILE.write_text(uploaded_file.name, encoding="utf-8")
+            # Upload dataset to Blob Storage
+            blob_url = upload_file(
+                uploaded_file.name,
+                uploaded_file.getvalue()
+            )
             st.success(f"Loaded successfully: {uploaded_file.name}")
 
     except Exception as error:
