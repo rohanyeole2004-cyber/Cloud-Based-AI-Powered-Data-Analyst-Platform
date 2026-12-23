@@ -1,10 +1,13 @@
 
 import os
 
+from dotenv import load_dotenv
 from azure.storage.blob import BlobServiceClient, ContentSettings
 
 
-CONTAINER_NAME = "datasets"
+load_dotenv()
+
+DEFAULT_CONTAINER_NAME = "datasets"
 
 DEFAULT_AZURITE_CONNECTION_STRING = (
     "DefaultEndpointsProtocol=http;"
@@ -15,16 +18,24 @@ DEFAULT_AZURITE_CONNECTION_STRING = (
 
 
 def get_blob_service_client():
-    connection_string = os.getenv(
-        "AZURE_STORAGE_CONNECTION_STRING",
-        DEFAULT_AZURITE_CONNECTION_STRING,
+    connection_string = (
+        os.getenv("AZURE_STORAGE_CONNECTION_STRING", "").strip()
+        or DEFAULT_AZURITE_CONNECTION_STRING
     )
-    return BlobServiceClient.from_connection_string(connection_string)
+
+    return BlobServiceClient.from_connection_string(
+        connection_string
+    )
 
 
 def get_container_client():
+    container_name = (
+        os.getenv("AZURE_STORAGE_CONTAINER_NAME", "").strip()
+        or DEFAULT_CONTAINER_NAME
+    )
+
     service = get_blob_service_client()
-    container = service.get_container_client(CONTAINER_NAME)
+    container = service.get_container_client(container_name)
 
     if not container.exists():
         container.create_container()
