@@ -9,3 +9,9 @@ logs/
 data/*.pkl
 data/*.csv
 data/*.xlsx
+
+
+# Local development files
+azurite-data/
+app/streamlit_app_backup.py
+data/
