@@ -57,4 +57,5 @@ A Python-based data analytics platform for uploading CSV and Excel files, explor
 The local Streamlit application is functional. AI integration and Azure deployment are planned.
 
 ## Author
-Data Analytics Project
+Rohan Sunil Yeole
+rohanyeole2004@gmail.com
